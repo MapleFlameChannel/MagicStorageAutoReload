@@ -4,7 +4,7 @@
 	<author>MapleFlame_official</author>
 	<packageId>local.magicstorageautoreload</packageId>
 	<modVersion>1.0.0</modVersion>
-	<url>https://github.com/963853763z-design/MagicStorageAutoReload</url>
+	<url>https://github.com/MapleFlameChannel/MagicStorageAutoReload</url>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
@@ -48,5 +48,5 @@ ReservePerSource（默认开）：魔法存储侧也保留一份自动装填的�
 
 该补丁由GLM5.3Flash编写
 
-GitHub：https://github.com/963853763z-design/MagicStorageAutoReload]]></description>
+GitHub：https://github.com/MapleFlameChannel/MagicStorageAutoReload]]></description>
 </ModMetaData>

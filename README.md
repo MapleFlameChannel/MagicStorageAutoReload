@@ -2,7 +2,7 @@
 
 作者：MapleFlame_official
 
-Steam 创意工坊：[魔法存储自动装填补丁](https://steamcommunity.com/sharedfiles/filedetails/?id=3867246208) · GitHub Releases：[v1.0.0 可安装包](https://github.com/963853763z-design/MagicStorageAutoReload/releases/tag/v1.0.0)
+Steam 创意工坊：[魔法存储自动装填补丁](https://steamcommunity.com/sharedfiles/filedetails/?id=3867246208) · GitHub Releases：[v1.0.0 可安装包](https://github.com/MapleFlameChannel/MagicStorageAutoReload/releases/tag/v1.0.0)
 
 一个独立的 RimWorld **1.7** 兼容补丁模组：让 **Turret Auto Reload**（炮塔自动装填，工坊 3663690804）的自动装填与手动装填，在地面堆放区不够补时，能从 **[DR] Magic Storage**（魔法存储，工坊 3825011982）的存储网络里取弹药/燃料。
 
