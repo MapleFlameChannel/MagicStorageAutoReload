@@ -1,0 +1,32 @@
+<Project Sdk="SlavRim.ModSdk">
+
+  <PropertyGroup>
+    <ModName>MagicStorageAutoReload</ModName>
+    <RootNamespace>MagicStorageAutoReload</RootNamespace>
+    <PackageId>local.magicstorageautoreload</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Harmony 3.x (net10.0) from the workshop; never copied into the mod output. -->
+    <Reference Include="0Harmony">
+      <HintPath>D:\SteamLibrary\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- [DR] Magic Storage 1.7 (net10.0): safe to reference at compile time.
+         All MagicStorage usage is isolated in MagicStorageBridge and guarded by
+         ModsConfig.IsActive("mjcg.magicstorage") so the mod still loads without it. -->
+    <Reference Include="MagicStorage">
+      <HintPath>D:\SteamLibrary\steamapps\workshop\content\294100\3825011982\1.7\Assemblies\MagicStorage.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Waylith install: UnityEngine types are provided by UnityStubs.dll. -->
+    <Reference Include="UnityStubs">
+      <HintPath>D:\SteamLibrary\steamapps\common\RimWorld\UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Intentionally NOT referenced: AutoReload.dll is net472 and its UnityEngine
+         metadata cannot be resolved by a net10.0 compiler. All AutoReload access
+         is done via reflection (AutoReloadBridge) and string-named Harmony patches. -->
+  </ItemGroup>
+
+</Project>

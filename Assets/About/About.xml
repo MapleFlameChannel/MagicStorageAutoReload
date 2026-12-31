@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>魔法存储自动装填补丁</name>
+	<author>MapleFlame_official</author>
+	<packageId>local.magicstorageautoreload</packageId>
+	<modVersion>1.0.0</modVersion>
+	<url>https://github.com/963853763z-design/MagicStorageAutoReload</url>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+		</li>
+		<li>
+			<packageId>mjcg.magicstorage</packageId>
+			<displayName>[DR] Magic Storage</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/3825011982</steamWorkshopUrl>
+		</li>
+		<li>
+			<packageId>trigger.TurretAutoReload</packageId>
+			<displayName>Turret Auto Reload</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/3663690804</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>brrainz.harmony</li>
+		<li>mjcg.magicstorage</li>
+		<li>trigger.TurretAutoReload</li>
+	</loadAfter>
+	<description><![CDATA[注意：该模组使用AI编写。目前还在测试阶段
+
+作者：MapleFlame_official
+
+【它实现了什么】
+让 Turret Auto Reload（炮塔自动装填）的炮塔在普通储存区弹药或燃料不够时，直接从 [DR] Magic Storage（魔法存储）的存储网络取料补弹。地面库存够时仍走原版装填；不够的部分才由魔法存储补上，库存不足时按实际取到的数量装填，不会凭空生成物品。原版的补弹阈值、预留量和浪费检查全部保留。
+
+【它怎么做到】
+· 用两个 Harmony postfix 挂在自动装填主循环 AutoReloadManager.ProcessAutoReload() 与手动路径 CompAutoReload.TryReload(bool) 执行完之后，只给仍然缺弹的炮塔补料，不会重复装填。
+· AutoReload 是 net472 程序集，补丁通过反射读取它的组件与设置，不修改也不编译期引用上游 DLL；魔法存储侧在 ModsConfig 守卫之后调用 1.7 的公开接口。
+· 从当前地图枚举魔法存储单元并按存储网络去重，调用 StorageNetwork.GetStacks 找到弹药堆，再用 StorageNetwork.TryTransferTo 把实际数量搬出到临时容器后销毁，按返回的 Transferred 数量调用虚方法 AddFuel 补燃料。搬运由魔法存储的公开接口维护库存索引，不在存储内部原地拆分或销毁物品。
+· 缺少任一依赖或上游成员对不上时静默停用，只打一次警告，不抛异常。
+
+【设置】
+ReservePerSource（默认开）：魔法存储侧也保留一份自动装填的预留量。AllowCrossMap（默认关）：允许使用其它地图的存储单元。VerboseLog（默认关）：每次从魔法存储取料写一行日志。
+
+该补丁由GLM5.3Flash编写
+
+GitHub：https://github.com/963853763z-design/MagicStorageAutoReload]]></description>
+</ModMetaData>

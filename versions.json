@@ -1,0 +1,14 @@
+{
+  "defaultVersion": "1.7",
+  "versions": [
+    {
+      "version": "1.7",
+      "targetFramework": "net10.0",
+      "refPackage": "1.7.5028",
+      "executable": "RimWorld.exe",
+      "managedSubdir": "",
+      "localRefsSupported": true,
+      "experimental": false
+    }
+  ]
+}

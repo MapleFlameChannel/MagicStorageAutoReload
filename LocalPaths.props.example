@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	Copy this file to LocalPaths.props (git-ignored) and set GameDir to your RimWorld install.
+	The csproj reference paths for Harmony / Magic Storage / UnityStubs also assume the default
+	Steam library layout; adjust them there if your install lives elsewhere.
+-->
+<Project>
+
+	<PropertyGroup>
+		<GameDir Condition="'$(GameVersion)' == '1.7'">D:\SteamLibrary\steamapps\common\RimWorld\</GameDir>
+	</PropertyGroup>
+
+</Project>
